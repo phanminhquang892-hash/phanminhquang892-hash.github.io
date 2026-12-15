@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Noel Magic — Webcam AR (12 Hình Noel + Mở Hộp Quà + 5 Đội đầu AR)</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="studio-shell">
+    <section class="stage-column">
+      <div class="tiktok-stage" id="stageContainer" title="Di chuyển chuột để mô phỏng lòng bàn tay · Nhấn giữ để mô phỏng nắm tay nổ hạt">
+        <canvas id="renderCanvas"></canvas>
+
+        <div class="stage-top-hud">
+          <div class="pill" id="modePill">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="gestureStatus">Demo Studio · Hộp quà Mở Nắp</span>
+          </div>
+          <div class="pill" id="recTimerPill" style="display: none;">
+            <span class="status-dot rec"></span>
+            <span id="recTimerText">00:00 / 00:15</span>
+          </div>
+        </div>
+
+        <div class="stage-bottom-hud">
+          <div class="effect-badge">
+            <img src="/kit/textures/effect_icon_512.png" alt="Effect Icon" />
+            <span>Aurora Noel Magic</span>
+          </div>
+          <div class="stage-hint" id="shapeHint">
+            Hộp quà đóng kín → tự mở nắp bản lề 84° phun suối sao vàng như bản gốc!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="controls-panel">
+      <div class="header-row">
+        <img class="header-icon" src="/kit/textures/effect_icon_512.png" alt="Aurora Noel Magic" />
+        <div>
+          <h1>Aurora Noel Magic Studio</h1>
+          <p>45.000 hạt GPU 3D siêu đậm nét (12 hình Noel) · Mở Hộp Quà · 5 Đội Đầu AR</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Camera AR, Mở Hộp Quà &amp; Quay Video 9:16</div>
+        <div class="action-grid">
+          <button class="primary" id="btnWebcam">📷 Bật Webcam (Hand + Head AR)</button>
+          <button class="record-btn" id="btnRecord">⏺ Quay Video 9:16 (15s)</button>
+          <button id="btnGiftOpen">🎁 Mở / Đóng Hộp Quà</button>
+          <button id="btnFistSim">✊ Giả lập Nắm tay / Tan bụi</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">5 Mẫu Đội Đầu AR (Bám đầu tự động)</div>
+        <div class="headwear-pills" id="headwearButtons"></div>
+        <div class="slider-row">
+          <label for="rngHeadOffset">Chỉnh độ cao vòng / mũ / sừng</label>
+          <input type="range" id="rngHeadOffset" min="-0.35" max="0.45" step="0.02" value="0.04" />
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">12 Hình Giáng Sinh 3D Siêu Chi Tiết</div>
+        <div class="shape-pills" id="shapeButtons"></div>
+        <div class="slider-row">
+          <label for="rngBoldness">Độ đậm &amp; sắc nét hạt (<span id="boldnessVal">1.15x</span>)</label>
+          <input type="range" id="rngBoldness" min="0.75" max="1.65" step="0.05" value="1.15" />
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Trang điểm Noel AR &amp; Tùy chọn</div>
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <span>Tự động đổi hình</span>
+            <input type="checkbox" id="chkAutoCycle" checked />
+          </label>
+          <label class="toggle-item">
+            <span>Vòng sáng bàn tay</span>
+            <input type="checkbox" id="chkPalmRing" checked />
+          </label>
+          <label class="toggle-item">
+            <span>🔴 Mũi đỏ Rudolph</span>
+            <input type="checkbox" id="chkRudolph" checked />
+          </label>
+          <label class="toggle-item">
+            <span>✨ Má hồng &amp; Tuyết má</span>
+            <input type="checkbox" id="chkBlush" checked />
+          </label>
+          <label class="toggle-item" style="grid-column: span 2;">
+            <span>❄️ Tuyết rơi toàn màn hình &amp; Làm mịn da nhẹ</span>
+            <input type="checkbox" id="chkSnowBeauty" checked />
+          </label>
+        </div>
+      </div>
+
+      <div class="telemetry-row">
+        <span id="trackingTelemetry">Trạng thái: Chế độ Demo Studio</span>
+        <span id="fpsCounter">60 FPS · 45,000 GPU Particles</span>
+      </div>
+    </aside>
+  </main>
+
+  <video id="webcamVideo" playsinline autoplay muted style="display: none;"></video>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
